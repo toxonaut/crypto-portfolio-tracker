@@ -1,0 +1,10 @@
+<nav class="navbar navbar-expand-lg mb-4 portfolio-nav" aria-label="Portfolio">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/"><img src="/static/img/portfolio-180.png" alt="" height="40"> Crypto Portfolio Tracker</a>
+        <div class="navbar-nav ms-auto">
+            {% for path, label in [('/', 'Overview'), ('/statistics', 'Statistics'), ('/experimental-portfolio', 'Portfolio Editor'), ('/logout', 'Logout')] %}
+            <a class="nav-link{% if request.path == path %} active{% endif %}" href="{{ path }}"{% if request.path == path %} aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</nav>

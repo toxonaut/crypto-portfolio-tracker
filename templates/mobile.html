@@ -1,0 +1,13 @@
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Portfolio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/static/portfolio.webmanifest">
+<link rel="apple-touch-icon" href="/static/img/portfolio-180.png">
+{% for width, height, scale in [(375,667,2),(375,812,3),(414,896,2),(414,896,3),(390,844,3),(393,852,3),(402,874,3),(428,926,3),(430,932,3),(440,956,3)] %}
+<link rel="apple-touch-startup-image" href="/static/img/launch-{{ width }}-{{ scale }}.png" media="(device-width: {{ width }}px) and (device-height: {{ height }}px) and (-webkit-device-pixel-ratio: {{ scale }}) and (orientation: portrait)">
+{% endfor %}
+<link rel="stylesheet" href="/static/mobile.css">
+<script defer src="/static/mobile.js"></script>

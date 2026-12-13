@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include 'mobile.html' %}
     <title>Crypto Portfolio Tracker</title>
     <meta name="description" content="Track your cryptocurrency portfolio with real-time price updates">
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/favicon.ico') }}">
@@ -15,26 +15,7 @@
 </head>
 <body>
     <div class="container mt-5">
-        <nav class="navbar navbar-expand-lg navbar-light mb-4" style="background-color: #121726;">
-            <div class="container-fluid">
-                <a class="navbar-brand" style="font-size: 1.75rem;" href="/">
-                    <img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="Logo" style="height: 40px;">
-                    Crypto Portfolio Tracker
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
-                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <div class="navbar-nav ms-auto">
-                        <a class="nav-link active" href="/">Overview</a>
-                        <a class="nav-link" href="/statistics">Statistics</a>
-                        <a class="nav-link" href="/experimental-portfolio">Portfolio Editor</a>
-                        <a class="nav-link" href="/logout">Logout</a>
-                    </div>
-                </div>
-            </div>
-        </nav>
+    {% include 'navigation.html' %}
 
         <div class="card mb-4" id="newPortfolioOverview">
             <div class="card-body">

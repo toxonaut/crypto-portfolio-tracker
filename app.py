@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, render_template, redirect, url_for
+from flask import Flask, request, jsonify, render_template, redirect, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 import os
 import datetime
@@ -84,7 +84,14 @@ app.config['SQLALCHEMY_DATABASE_URI'] = database_url
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['PORT'] = os.environ.get('PORT', 5000)
 # Set a secret key for session management
-app.secret_key = os.environ.get('SECRET_KEY', 'dev_secret_key')
+app.secret_key = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
+app.config.update(
+    PERMANENT_SESSION_LIFETIME=datetime.timedelta(days=90),
+    SESSION_REFRESH_EACH_REQUEST=True,
+    SESSION_COOKIE_SECURE='RAILWAY_ENVIRONMENT' in os.environ,
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE='Lax',  # Allow Google's top-level OAuth callback.
+)
 
 db = SQLAlchemy(app)
 
@@ -260,10 +267,18 @@ def before_request():
     # The worker endpoint authenticates with its dedicated service key.
     if request.path == '/worker_api/new-portfolio-snapshot':
         return
-    if request.path.startswith('/login') or request.path in ('/favicon.ico', '/health'):
+    if request.endpoint == 'static' or request.path.startswith('/login') or request.path in ('/favicon.ico', '/health'):
         return
+    if current_user.is_authenticated and not session.permanent:
+        session.permanent = True
     if not current_user.is_authenticated and request.path != '/':
         return redirect(url_for('login'))
+
+@app.after_request
+def protect_private_responses(response):
+    if request.endpoint not in ('static', 'health'):
+        response.cache_control.no_store = True
+    return response
 
 @app.route('/health')
 def health():
@@ -277,6 +292,8 @@ def index():
 
 @app.route('/login')
 def login():
+    if current_user.is_authenticated:
+        return redirect(url_for('index'))
     return render_template('login.html')
 
 @app.route('/login/google')
@@ -312,7 +329,9 @@ def google_callback():
             logger.info(f"Created new user: {email}")
         
         # Log in the user
+        session.clear()
         login_user(user)
+        session.permanent = True
         try:migrate_legacy_history_if_unambiguous()
         except Exception:
             db.session.rollback();logger.exception('Legacy history migration failed after login')
@@ -328,6 +347,7 @@ def google_callback():
 @login_required
 def logout():
     logout_user()
+    session.clear()
     return redirect(url_for('login'))
 
 @app.route('/statistics')

@@ -1,0 +1,20 @@
+html { background: #050b16; }
+body {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.portfolio-nav .navbar-brand img { border-radius: 22%; }
+.portfolio-nav .nav-link.active { box-shadow: inset 0 -2px #94adff; }
+@media (max-width: 991px) {
+    .footer .container > .row { margin-inline: 0; }
+    #priceModelChart { max-width: 100%; }
+    body > .container.mt-5 { margin-top: 12px !important; }
+    .portfolio-nav.navbar { padding-bottom: 0; border-radius: 12px; }
+    .portfolio-nav .container-fluid { padding-inline: 8px; }
+    .portfolio-nav .navbar-brand { margin: auto; font-size: min(5vw, 20px) !important; }
+    .portfolio-nav .navbar-nav {
+        display: flex; flex-direction: row; width: 100%; justify-content: space-around;
+        font-size: clamp(12px, 3.5vw, 16px);
+    }
+    .portfolio-nav .nav-link { line-height: 44px; padding: 0 3px; }
+    body .form-control, body .form-select { font-size: 16px; }
+}

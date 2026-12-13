@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include 'mobile.html' %}
     <title>Crypto Portfolio Tracker - Statistics</title>
     <meta name="description" content="Track your cryptocurrency portfolio with real-time price updates">
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/favicon.ico') }}">
@@ -15,20 +15,7 @@
 </head>
 <body>
     <div class="container mt-5">
-        <nav class="navbar navbar-expand-lg navbar-light mb-4" style="background-color: #121726;">
-            <div class="container-fluid">
-                <a class="navbar-brand" style="font-size: 1.75rem;" href="/">
-                    <img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="Logo" style="height: 40px;">
-                    Crypto Portfolio Tracker
-                </a>
-                <div class="navbar-nav">
-                    <a class="nav-link" href="/">Overview</a>
-                    <a class="nav-link active" href="/statistics">Statistics</a>
-                    <a class="nav-link" href="/experimental-portfolio">Portfolio Editor</a>
-                        <a class="nav-link" href="/logout">Logout</a>
-                </div>
-            </div>
-        </nav>
+    {% include 'navigation.html' %}
 
         <div class="card mb-4">
             <div class="card-body">

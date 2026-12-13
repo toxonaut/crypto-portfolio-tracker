@@ -2,14 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include 'mobile.html' %}
     <title>Crypto Portfolio Tracker - Login</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <style>
         body {
-            background-color: #f8f9fa;
-            height: 100vh;
+            background-color: #050b16;
+            color: #cddaff;
+            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -17,7 +19,8 @@
         .login-container {
             max-width: 400px;
             padding: 30px;
-            background-color: #fff;
+            margin: 16px;
+            background-color: #121726;
             border-radius: 10px;
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
             text-align: center;
@@ -26,7 +29,7 @@
             margin-bottom: 20px;
         }
         .btn-google {
-            background-color: #4285F4;
+            background-color: #285dc3;
             color: white;
             padding: 10px 20px;
             border-radius: 5px;
@@ -55,6 +58,7 @@
 <body>
     <div class="login-container">
         <div class="logo">
+            <img src="/static/img/portfolio-180.png" width="76" height="76" alt="" class="rounded mb-3">
             <h2>Crypto Portfolio Tracker</h2>
             <p>Please sign in to continue</p>
         </div>
@@ -62,6 +66,7 @@
         <a href="{{ url_for('login_google') }}" class="btn-google">
             Sign in with Google
         </a>
+        <p class="small mt-3 mb-0">You’ll stay signed in for 90 days after your last visit. Log out on shared devices.</p>
         
         <div class="error-message" id="unauthorized-error">
             Unauthorized access. Only authorized users can log in.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <linearGradient id="metal" x2=".2" y2="1">
+    <stop stop-color="#dbf0ff"/><stop offset=".52" stop-color="#a5bdff"/><stop offset="1" stop-color="#6552cd"/>
+  </linearGradient>
+  <rect width="512" height="512" fill="#101524"/>
+  <g fill="none" stroke="url(#metal)" stroke-width="32">
+    <circle cx="256" cy="256" r="182"/>
+    <path d="M169 345V169L256 252L343 169V345" stroke-linejoin="round"/>
+  </g>
+</svg>
