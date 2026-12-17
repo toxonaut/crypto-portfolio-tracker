@@ -1,4 +1,11 @@
 const test=require('node:test');const assert=require('node:assert/strict');
+test('overview total includes rounded CHF and respects demo mode and missing quotes',()=>{
+ const {newOverviewTotal}=require('../static/new-portfolio-overview.js');
+ assert.equal(newOverviewTotal(6187167,0.8),"$6'187'167 (CHF\u00a04'949'734)");
+ assert.equal(newOverviewTotal(15000,0.8,true),"$1'000 (CHF\u00a0800)");
+ assert.equal(newOverviewTotal(100,null),'$100');
+ assert.equal(newOverviewTotal(null,0.8),'Unavailable');
+});
 const {newOverviewMoney,newOverviewNumber,newOverviewChange,newOverviewPriceCoverage,calculateNewHistoricalChanges,renderNewPortfolioOverview}=require('../static/new-portfolio-overview.js');
 test('new overview formats money, whole-dollar values, demo values, quantities and changes',()=>{assert.equal(newOverviewMoney(1234),"$1'234.00");assert.equal(newOverviewMoney(1234.6,false,0),"$1'235");assert.equal(newOverviewMoney(150,true,0),'$10');assert.equal(newOverviewNumber(1.234567891),'1.23456789');assert.equal(newOverviewChange(-2),'-2.00%');assert.equal(newOverviewChange(null),'Unavailable');});
 test('Portfolio Overview owns refresh and uses BTC/USD, HYPE, and CHF/USD markets',()=>{const fs=require('node:fs');const portfolio=fs.readFileSync(require.resolve('../static/new-portfolio-overview.js'),'utf8'),overview=fs.readFileSync(require.resolve('../static/overview.js'),'utf8');assert.match(portfolio,/setInterval\(refreshNewPortfolio/);assert.match(overview,/newOverviewCurrent\?\.assets/);assert.match(overview,/'hyperliquid': 'HYPE'/);assert.doesNotMatch(overview,/'sui': 'SUI'/);assert.match(overview,/dataset\.pair === 'BINANCE:BTCUSD'/);assert.match(overview,/createBtn\('CHF\/USD', 'FX_IDC:CHFUSD'\)/);assert.doesNotMatch(overview,/setInterval\([^\n]*updatePortfolio/);});
